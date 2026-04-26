@@ -1,0 +1,17 @@
+<% layout('layouts/boilerplate') -%>
+<main style="min-height:80vh; display:flex; align-items:center">
+<div class="container" style="text-align:center; padding:60px 0">
+  <div style="font-family:'Playfair Display',serif; font-size:6rem; font-weight:900; color:var(--gold-light); line-height:1">
+    Oops
+  </div>
+  <h2 style="font-family:'Playfair Display',serif; font-size:1.5rem; margin-top:8px; margin-bottom:12px">
+    Something went wrong
+  </h2>
+  <p style="color:var(--warm-gray); font-size:0.9rem; margin-bottom:32px">
+    <%= typeof err !== 'undefined' && err.message ? err.message : 'An unexpected error occurred.' %>
+  </p>
+  <a href="/products" class="btn-gold" style="text-decoration:none; display:inline-block">
+    Return to Shop
+  </a>
+</div>
+</main>

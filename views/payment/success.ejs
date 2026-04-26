@@ -1,0 +1,28 @@
+<% layout('layouts/boilerplate') -%>
+<%- include('../partials/navbar') %>
+<main>
+<div class="container" style="padding-top:80px; padding-bottom:80px">
+  <div class="row justify-content-center">
+    <div class="col-md-5 text-center">
+      <div class="luxe-card" style="padding:48px 32px">
+        <div style="width:72px; height:72px; background:rgba(45,106,79,0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 24px">
+          <i class="fas fa-check" style="font-size:2rem; color:#2D6A4F"></i>
+        </div>
+        <h2 style="font-family:'Playfair Display',serif; font-size:1.8rem; margin-bottom:8px">Payment Successful</h2>
+        <p style="color:var(--warm-gray); font-size:0.9rem; margin-bottom:24px">Thank you for shopping with LuxeShop.</p>
+        <%if(typeof txnid !== 'undefined' && txnid){%>
+        <div style="background:var(--cream); border:1px solid var(--border); border-radius:3px; padding:16px; margin-bottom:24px; text-align:left">
+          <div style="font-size:0.72rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--warm-gray); margin-bottom:4px">Transaction ID</div>
+          <div style="font-family:monospace; font-size:0.88rem; font-weight:600"><%=txnid%></div>
+          <%if(typeof amount !== 'undefined' && amount){%>
+          <div style="font-size:0.72rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--warm-gray); margin-top:12px; margin-bottom:4px">Amount Paid</div>
+          <div style="font-size:1.1rem; font-weight:700; color:var(--gold)">₹<%=amount%></div>
+          <%}%>
+        </div>
+        <%}%>
+        <a href="/products" class="btn-gold" style="display:inline-block; text-decoration:none">Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+</div>
+</main>

@@ -1,0 +1,91 @@
+<% layout('layouts/boilerplate') -%>
+<%- include('../partials/navbar') %>
+<main>
+<div class="container" style="padding-top:48px; padding-bottom:80px">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+      <div class="page-title" style="font-size:1.7rem; margin-bottom:6px">Secure Payment</div>
+      <div class="gold-line" style="margin-bottom:28px"></div>
+      <%- include('../partials/flash') %>
+
+      <div class="luxe-card" style="margin-bottom:20px">
+        <div style="background:var(--charcoal); padding:20px 24px; display:flex; align-items:center; gap:12px">
+          <i class="fa-solid fa-lock" style="color:var(--gold)"></i>
+          <div>
+            <div style="color:white; font-size:0.85rem; font-weight:600; letter-spacing:0.5px">256-bit SSL Encrypted</div>
+            <div style="color:rgba(255,255,255,0.4); font-size:0.72rem">Your payment information is secure</div>
+          </div>
+        </div>
+        <div class="luxe-card-body" style="padding:28px">
+          <form action="/payment_gateway/payumoney" method="POST">
+            <div class="mb-4">
+              <label class="form-luxe-label">Product</label>
+              <input class="form-luxe-input" type="text" name="productinfo" 
+                value="<%= typeof productinfo !== 'undefined' ? productinfo : '' %>" 
+                placeholder="Product name" required>
+            </div>
+            <div class="mb-4">
+              <label class="form-luxe-label">Amount (INR)</label>
+              <input class="form-luxe-input" type="number" id="amountInput" name="amount" 
+                value="<%= typeof amount !== 'undefined' ? amount : '' %>" 
+                placeholder="0.00" min="1" required>
+            </div>
+            <div class="mb-4">
+              <label class="form-luxe-label">Full Name</label>
+              <input class="form-luxe-input" type="text" name="firstname" 
+                value="<%= typeof currentUser !== 'undefined' && currentUser ? currentUser.username : '' %>" 
+                placeholder="Your full name" required>
+            </div>
+            <div class="mb-4">
+              <label class="form-luxe-label">Email</label>
+              <input class="form-luxe-input" type="email" name="email" 
+                value="<%= typeof currentUser !== 'undefined' && currentUser && currentUser.email ? currentUser.email : '' %>" 
+                placeholder="your@email.com" required>
+            </div>
+            <div class="mb-4">
+              <label class="form-luxe-label">Phone</label>
+              <input class="form-luxe-input" type="tel" name="phone" placeholder="10-digit mobile number" required>
+            </div>
+
+            <div class="divider"></div>
+            <div style="background:var(--cream); border:1px solid var(--border); border-radius:3px; padding:16px; margin-bottom:24px">
+              <div class="d-flex justify-content-between" style="font-size:0.82rem; color:var(--warm-gray); margin-bottom:8px">
+                <span>Subtotal</span><span id="subtotalDisplay">₹—</span>
+              </div>
+              <div class="d-flex justify-content-between" style="font-size:0.82rem; color:var(--warm-gray); margin-bottom:8px">
+                <span>Taxes &amp; Fees</span><span>Included</span>
+              </div>
+              <div class="d-flex justify-content-between" style="font-weight:700; font-size:1rem">
+                <span>Total</span><span id="totalDisplay" style="color:var(--gold)">₹—</span>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; justify-content:center; margin-bottom:20px; flex-wrap:wrap">
+              <div style="background:#F5F5F5; border:1px solid var(--border); border-radius:4px; padding:6px 14px; font-size:0.7rem; font-weight:700; color:var(--warm-gray)">VISA</div>
+              <div style="background:#F5F5F5; border:1px solid var(--border); border-radius:4px; padding:6px 14px; font-size:0.7rem; font-weight:700; color:var(--warm-gray)">MASTERCARD</div>
+              <div style="background:#F5F5F5; border:1px solid var(--border); border-radius:4px; padding:6px 14px; font-size:0.7rem; font-weight:700; color:var(--warm-gray)">UPI</div>
+              <div style="background:#F5F5F5; border:1px solid var(--border); border-radius:4px; padding:6px 14px; font-size:0.7rem; font-weight:700; color:var(--warm-gray)">NET BANKING</div>
+            </div>
+
+            <button type="submit" class="btn-gold" style="width:100%; font-size:0.85rem; padding:14px">
+              <i class="fa-solid fa-credit-card me-2"></i>Pay Securely via PayU
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <p style="text-align:center; font-size:0.75rem; color:var(--warm-gray)">
+        <i class="fa-solid fa-shield-halved me-1"></i>
+        Powered by PayU Money &middot; PCI DSS Compliant
+      </p>
+    </div>
+  </div>
+</div>
+</main>
+<script>
+  const ai = document.getElementById('amountInput');
+  const sd = document.getElementById('subtotalDisplay');
+  const td = document.getElementById('totalDisplay');
+  function upd() { const v = parseFloat(ai.value)||0; const s='₹'+v.toFixed(2); sd.textContent=s; td.textContent=s; }
+  ai.addEventListener('input', upd); upd();
+</script>

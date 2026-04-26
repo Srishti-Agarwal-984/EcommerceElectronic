@@ -1,0 +1,25 @@
+<nav class="luxe-nav">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a href="/products" class="luxe-brand">LuxeShop</a>
+    <div class="d-flex align-items-center gap-1">
+      <a href="/products" class="luxe-nav-link">Shop</a>
+      <%if(currentUser && currentUser.role === 'seller'){%>
+        <a href="/products/new" class="luxe-nav-link">New Product</a>
+      <%}%>
+      <%if(!currentUser){%>
+        <a href="/login" class="luxe-nav-link">Login</a>
+        <a href="/register" class="luxe-nav-link">Register</a>
+      <%} else {%>
+        <a href="#" class="luxe-nav-link">Hello, <%=currentUser.username%></a>
+        <a href="/user/cart" class="luxe-nav-link">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge"><%=currentUser.cart.length%></span>
+        </a>
+        <a href="/payment" class="luxe-nav-link">
+          <i class="fa-solid fa-credit-card"></i> Pay
+        </a>
+        <a href="/logout" class="luxe-nav-link" style="color:rgba(201,169,110,0.8)!important">Logout</a>
+      <%}%>
+    </div>
+  </div>
+</nav>

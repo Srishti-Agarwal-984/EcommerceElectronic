@@ -1,0 +1,81 @@
+<% layout('layouts/boilerplate') -%>
+<%- include('../partials/navbar') %>
+<main>
+<div class="container" style="padding-top:48px; padding-bottom:80px">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+
+      <div class="page-title" style="font-size:1.7rem; margin-bottom:6px">Add New Product</div>
+      <div class="gold-line" style="margin-bottom:28px"></div>
+      <%- include('../partials/flash') %>
+
+      <div class="luxe-card">
+        <div class="luxe-card-body" style="padding:32px">
+          <form action="/products" method="POST" id="productForm" class="needs-validation" novalidate>
+            <div class="mb-4">
+              <label class="form-luxe-label" for="naam">Product Name</label>
+              <input type="text" class="form-luxe-input" id="naam" name="name" placeholder="e.g. Premium Leather Wallet" required>
+              <div style="color:#8B2020; font-size:0.75rem; margin-top:4px; display:none" id="nameErr">Please enter a product name.</div>
+            </div>
+            <div class="mb-4">
+              <label class="form-luxe-label" for="price">Price (₹)</label>
+              <input type="number" class="form-luxe-input" id="price" name="price" placeholder="0" min="1" required>
+              <div style="color:#8B2020; font-size:0.75rem; margin-top:4px; display:none" id="priceErr">Please enter a valid price.</div>
+            </div>
+            <div class="mb-4">
+              <label class="form-luxe-label" for="img">Image URL</label>
+              <input type="text" class="form-luxe-input" id="img" name="img" placeholder="https://..." required>
+              <div style="color:#8B2020; font-size:0.75rem; margin-top:4px; display:none" id="imgErr">Please provide an image URL.</div>
+            </div>
+            <div id="imgPreview" style="display:none; margin-bottom:16px">
+              <img id="previewImg" src="" alt="Preview" style="width:100%; height:180px; object-fit:cover; border-radius:3px; border:1px solid var(--border)">
+            </div>
+            <div class="mb-4">
+              <label class="form-luxe-label" for="desc">Description</label>
+              <textarea class="form-luxe-input" id="desc" name="desc" rows="4" placeholder="Describe your product..." required style="resize:vertical"></textarea>
+              <div style="color:#8B2020; font-size:0.75rem; margin-top:4px; display:none" id="descErr">Please add a description.</div>
+            </div>
+            <div class="divider" style="margin:24px 0"></div>
+            <button type="submit" class="btn-gold" style="width:100%">
+              <i class="fa-solid fa-plus me-2"></i>List Product
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</main>
+<script>
+  // Image preview
+  document.getElementById('img').addEventListener('input', function() {
+    const val = this.value.trim();
+    const preview = document.getElementById('imgPreview');
+    const img = document.getElementById('previewImg');
+    if (val.startsWith('http')) {
+      img.src = val;
+      img.onload = () => { preview.style.display = 'block'; };
+      img.onerror = () => { preview.style.display = 'none'; };
+    } else {
+      preview.style.display = 'none';
+    }
+  });
+  // Validation
+  document.getElementById('productForm').addEventListener('submit', function(e) {
+    let valid = true;
+    ['naam','price','img','desc'].forEach(id => {
+      const el = document.getElementById(id);
+      const err = document.getElementById(id.replace('naam','name')+'Err') || document.getElementById(id+'Err');
+      if (!el.value.trim()) {
+        if(err) err.style.display = 'block';
+        el.style.borderColor = '#8B2020';
+        valid = false;
+      } else {
+        if(err) err.style.display = 'none';
+        el.style.borderColor = 'var(--border)';
+      }
+    });
+    if (!valid) e.preventDefault();
+  });
+</script>

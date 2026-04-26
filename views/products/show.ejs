@@ -1,0 +1,95 @@
+<% layout('layouts/boilerplate') -%>
+<%- include('../partials/navbar') %>
+<main>
+<div class="container" style="padding-top:48px; padding-bottom:80px">
+  <%- include('../partials/flash') %>
+  <div class="row g-5">
+    <!-- Product Image & Info -->
+    <div class="col-lg-5">
+      <div class="luxe-card">
+        <img src="<%=foundproduct.img%>" alt="<%=foundproduct.name%>" style="width:100%;height:360px;object-fit:cover" onerror="this.src='https://placehold.co/500x360/FAF7F2/C9A96E?text=Product'">
+        <div class="luxe-card-body">
+          <div class="product-name" style="font-size:1.5rem; margin-bottom:8px"><%=foundproduct.name%></div>
+          <div class="product-price" style="font-size:1.3rem; margin-bottom:12px">₹<%=foundproduct.price%></div>
+          <p style="font-size:0.9rem; color:var(--warm-gray); line-height:1.7"><%=foundproduct.desc%></p>
+          <div class="divider" style="margin:20px 0"></div>
+          <div class="d-flex gap-2 flex-wrap">
+            <form action="/user/<%=foundproduct._id%>/add" method="post">
+              <button class="btn-gold">
+                <i class="fa-solid fa-bag-shopping me-2"></i>Add to Cart
+              </button>
+            </form>
+            <a href="/payment?productId=<%=foundproduct._id%>&amount=<%=foundproduct.price%>&productinfo=<%=foundproduct.name%>" class="btn-luxe" style="text-decoration:none; display:inline-block">
+              <i class="fa-solid fa-bolt me-2"></i>Buy Now
+            </a>
+            <%if(currentUser && currentUser.role === 'seller'){%>
+              <a href="/products/<%=foundproduct._id%>/edit" class="btn-ghost" style="text-decoration:none; display:inline-block">
+                <i class="fa-solid fa-pen me-2"></i>Edit
+              </a>
+            <%}%>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews -->
+    <div class="col-lg-7">
+      <div class="page-title" style="font-size:1.6rem">Customer Reviews</div>
+      <div class="gold-line" style="margin-bottom:28px"></div>
+
+      <!-- Review form -->
+      <div class="luxe-card" style="margin-bottom:28px">
+        <div class="luxe-card-body">
+          <h5 style="font-family:'Playfair Display',serif; font-size:1rem; margin-bottom:18px; letter-spacing:0.5px">Write a Review</h5>
+          <form action="/products/<%=foundproduct._id%>/review" method="POST">
+            <div class="mb-3">
+              <fieldset class="starability-basic">
+                <legend>Your Rating:</legend>
+                <input type="radio" id="no-rate" class="input-no-rate" name="rating" value="0" checked aria-label="No rating." />
+                <input type="radio" id="first-rate1" name="rating" value="1" />
+                <label for="first-rate1" title="Terrible">1 star</label>
+                <input type="radio" id="first-rate2" name="rating" value="2" />
+                <label for="first-rate2" title="Not good">2 stars</label>
+                <input type="radio" id="first-rate3" name="rating" value="3" />
+                <label for="first-rate3" title="Average">3 stars</label>
+                <input type="radio" id="first-rate4" name="rating" value="4" />
+                <label for="first-rate4" title="Very good">4 stars</label>
+                <input type="radio" id="first-rate5" name="rating" value="5" />
+                <label for="first-rate5" title="Amazing">5 stars</label>
+              </fieldset>
+            </div>
+            <div class="mb-3">
+              <label class="form-luxe-label" for="comment">Your Comment</label>
+              <textarea class="form-luxe-input" name="comment" id="comment" rows="3" placeholder="Share your experience..."></textarea>
+            </div>
+            <button class="btn-gold" type="submit">Submit Review</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Existing Reviews -->
+      <% for(let review of foundproduct.reviews){ %>
+      <div class="luxe-card" style="margin-bottom:14px">
+        <div class="luxe-card-body">
+          <p class="starability-result" data-rating="<%=review.rating%>" style="margin-bottom:8px">
+            Rated: <%=review.rating%> stars
+          </p>
+          <p style="font-size:0.92rem; color:var(--charcoal); margin-bottom:8px"><%=review.comment%></p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span style="font-size:0.75rem; color:var(--warm-gray)">
+              <%if(review.createdAt){%><%=review.createdAt.toDateString()%><%}%>
+            </span>
+            <form action="/products/<%=foundproduct._id%>/review/<%=review._id%>?_method=DELETE" method="POST">
+              <button class="btn-danger-luxe btn-sm-luxe">Remove</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <% } %>
+      <%if(!foundproduct.reviews || foundproduct.reviews.length === 0){%>
+      <p style="color:var(--warm-gray); font-size:0.9rem; font-style:italic">No reviews yet. Be the first to share your thoughts.</p>
+      <%}%>
+    </div>
+  </div>
+</div>
+</main>
