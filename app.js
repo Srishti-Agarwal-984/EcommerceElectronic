@@ -1,7 +1,9 @@
+require('dotenv').config();
 const express = require('express');
 const app  = express();
 const path = require('path');
 const mongoose = require('mongoose');
+
 const seedDB = require('./seed');
 
 // const Product  = require('./models/Product');   
@@ -35,7 +37,7 @@ const productapiRoutes = require('./routes/api/poductapi')
 // const dbU
 
 // mongoose connection
-mongoose.connect('mongodb://127.0.0.1:27017/shopping-sam-app')
+mongoose.connect(process.env.dbURL)
 .then(()=>{
     console.log('db connectd mongoose connected');
 
@@ -102,14 +104,6 @@ app.use((req,res, next)=>{
     res.locals.success = req.flash('success');
     res.locals.error = req.flash('error');
     next();
-})
-
-// Root route - redirect to products or login
-app.get('/', (req, res) => {
-    if(req.isAuthenticated()){
-        return res.redirect('/products');
-    }
-    res.redirect('/login');
 })
 
 
